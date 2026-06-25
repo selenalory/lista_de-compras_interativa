@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras Interativa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Ícone decorativo: logo em PNG -->
+        <div class="icone-topo">
+            <img src="img/icon_luluu.png" alt="Logo Lista de Compras">
+        </div>
+
+        <h1>Lista de Compras</h1>
+        <p class="subtitulo">Facilite sua ida ao supermercado!</p>
+
+        <!-- Formulário responsável pelo cadastro de produtos -->
+        <form id="formulario">
+            <input
+                id="produto"
+                name="produto"
+                type="text"
+                placeholder="Digite o item que deseja adicionar"
+            >
+            <button type="submit">+</button>
+        </form>
+
+        <!-- Elemento usado para mostrar mensagens de erro ou sucesso -->
+        <p id="mensagem"></p>
+
+        <!-- Título da lista + contador de produtos cadastrados -->
+        <div class="contador-wrapper">
+            <span class="titulo-lista">Itens da lista</span>
+            <span id="contador">0</span>
+        </div>
+
+        <!-- Lista onde os produtos cadastrados serão exibidos -->
+        <ul id="lista"></ul>
+
+        <!-- Mensagem exibida quando não há nenhum produto cadastrado -->
+        <p class="lista-vazia" id="listaVazia">
+            Sua lista está vazia. Adicione itens a ela<br>para não esquecer nada na próxima compra!
+        </p>
+
+        <!-- Botão do desafio extra: remove todos os produtos já comprados -->
+        <button id="limparComprados">Remover comprados</button>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

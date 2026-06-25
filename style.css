@@ -1,0 +1,293 @@
+/* Importa uma fonte arredondada e amigável do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* Reset básico */
+* {
+    box-sizing: border-box;
+}
+
+/* ===================================================
+   PALETA DE CORES
+   Baseada nos tons de verde da referência.
+   Para trocar a cor do site, basta alterar os valores aqui.
+=================================================== */
+:root {
+    --verde-escuro:  #618e3c;  /* cor principal / destaque forte */
+    --verde-medio:   #85ce88;  /* botões e elementos de ação */
+    --verde-claro:   #c5d6a1;  /* fundo de elementos secundários */
+    --verde-suave:   #cad6a5;  /* fundo geral / detalhes leves */
+}
+
+/* Estilo geral da página */
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(160deg, #f3f7ed 0%, #eef5e8 100%);
+    margin: 0;
+    padding: 40px 16px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+/* Centraliza o conteúdo da página */
+.container {
+    max-width: 420px;
+    width: 100%;
+    background: white;
+    padding: 36px 32px 32px;
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(150, 120, 200, 0.15);
+}
+
+/* Ícone circular decorativo no topo */
+.icone-topo {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde-medio), var(--verde-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(133, 206, 136, 0.4);
+}
+
+.icone-topo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Título principal */
+h1 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #3a2e4d;
+    margin: 0 0 4px;
+}
+
+/* Subtítulo abaixo do título */
+.subtitulo {
+    text-align: center;
+    font-size: 13.5px;
+    color: #9b91ab;
+    margin: 0 0 28px;
+    font-weight: 500;
+}
+
+/* Flexbox usado apenas para organizar o campo e o botão do formulário */
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+/* Campo de entrada ocupa o espaço restante do formulário */
+input {
+    flex: 1;
+    padding: 13px 16px;
+    border: 1.5px solid var(--verde-suave);
+    border-radius: 14px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14.5px;
+    color: #3a2e4d;
+    background-color: #f7faf2;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+input::placeholder {
+    color: #b6aec4;
+}
+
+input:focus {
+    border-color: var(--verde-medio);
+}
+
+/* Estilo padrão dos botões */
+button {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+/* Botão "Adicionar" - destaque em verde */
+form button {
+    background: linear-gradient(135deg, var(--verde-medio), var(--verde-escuro));
+    color: white;
+    font-size: 20px;
+    line-height: 1;
+    padding: 13px 20px;
+    box-shadow: 0 8px 18px rgba(180, 142, 240, 0.35);
+}
+
+/* Efeito hover dos botões */
+button:hover {
+    transform: translateY(-2px);
+}
+
+form button:hover {
+    background: linear-gradient(135deg, var(--verde-escuro), #4f7a30);
+}
+
+/* Mensagem de validação exibida na página */
+#mensagem {
+    min-height: 18px;
+    font-size: 13px;
+    color: #c0392b;
+    margin: 6px 4px 18px;
+    font-weight: 500;
+}
+
+/* Contador de produtos cadastrados */
+.contador-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--verde-suave);
+}
+
+.contador-wrapper span.titulo-lista {
+    font-size: 15px;
+    font-weight: 700;
+    color: #3a2e4d;
+}
+
+#contador {
+    font-weight: 700;
+    color: var(--verde-escuro);
+    background-color: #eef5e8;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Estilização da lista de produtos */
+#lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+}
+
+/* Mensagem exibida quando a lista está vazia */
+.lista-vazia {
+    text-align: center;
+    font-size: 13.5px;
+    color: #b6aec4;
+    padding: 24px 10px;
+    line-height: 1.6;
+}
+
+/* Cada item da lista, com espaço entre eles */
+#lista li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #f7faf2;
+    padding: 14px 16px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    transition: background-color 0.2s ease;
+}
+
+#lista li:hover {
+    background: #eef5e8;
+}
+
+/* Checkbox circular decorativo ao lado do produto */
+.checkbox-circulo {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--verde-claro);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.checkbox-circulo.marcado {
+    background-color: var(--verde-medio);
+    border-color: var(--verde-medio);
+}
+
+.checkbox-circulo.marcado::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Texto do produto, ocupa o espaço restante do item */
+.texto-produto {
+    flex: 1;
+    font-size: 14.5px;
+    color: #3a2e4d;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Botão "Remover" dentro de cada item */
+#lista li button {
+    background: none;
+    padding: 6px;
+    font-size: 17px;
+    color: #a8bd8a;
+    box-shadow: none;
+}
+
+#lista li button:hover {
+    color: #c0392b;
+    transform: scale(1.15);
+    background: none;
+}
+
+/* Classe aplicada quando o produto é marcado como comprado */
+.comprado {
+    text-decoration: line-through;
+    color: #c2b9d1;
+}
+
+/* Botão do desafio extra: remover todos os comprados */
+#limparComprados {
+    width: 100%;
+    background-color: #eef5e8;
+    color: var(--verde-escuro);
+    font-size: 13.5px;
+    padding: 12px;
+    box-shadow: none;
+}
+
+#limparComprados:hover {
+    background-color: #e2edd6;
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 480px) {
+    .container {
+        padding: 28px 22px 24px;
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    form {
+        flex-wrap: wrap;
+    }
+
+    form button {
+        width: 100%;
+    }
+}
